@@ -33,7 +33,7 @@ async function todoist(): Promise<Issue[] | null> {
   const tasks: TodoistTask[] = [];
   let cursor: string | null = null;
   do {
-    const qs = new URLSearchParams({ query: '!no date', limit: '200', ...(cursor && { cursor }) });
+    const qs = new URLSearchParams({ query: '!no date & !assigned to: others', limit: '200', ...(cursor && { cursor }) });
     const res = await fetch(`https://api.todoist.com/api/v1/tasks/filter?${qs}`, {
       headers: { Authorization: `Bearer ${process.env.TODOIST_API_TOKEN}` },
     });
